@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Love | A Special Birthday</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --black: #090608;
+    --burgundy: #4a1027;
+    --maroon: #791c3d;
+    --rose: #d78a9f;
+    --gold: #d9b879;
+    --cream: #f8e9e9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 35%, #481325 0%, #1a0911 42%, #090608 80%);
+    color: var(--cream);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+}
+
+/* Background stars */
+
+#stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #e9b5c3;
+    border-radius: 50%;
+    animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: .15; transform: scale(.7); }
+    50% { opacity: .9; transform: scale(1.5); }
+}
+
+/* Main screen */
+
+.page {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 18px;
+}
+
+.card {
+    width: 100%;
+    max-width: 720px;
+    text-align: center;
+    padding: 55px 25px;
+    border: 1px solid rgba(217,184,121,.23);
+    border-radius: 25px;
+    background: linear-gradient(
+        145deg,
+        rgba(72,16,39,.40),
+        rgba(12,7,10,.88)
+    );
+    box-shadow:
+        0 0 40px rgba(119,25,60,.15),
+        inset 0 0 35px rgba(255,255,255,.015);
+    backdrop-filter: blur(10px);
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    animation: glow 3s infinite;
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(35px, 7vw, 58px);
+    font-weight: 500;
+    line-height: 1.15;
+    color: #f8e9e9;
+    text-shadow: 0 0 25px #d65a8060;
+}
+
+.subtitle {
+    margin-top: 14px;
+    color: #c99baa;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.divider {
+    width: 75px;
+    height: 1px;
+    background: var(--gold);
+    margin: 28px auto;
+    box-shadow: 0 0 12px var(--gold);
+}
+
+/* Cake */
+
+.cake-area {
+    margin: 30px auto 20px;
+    position: relative;
+    width: 230px;
+    height: 210px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.cake-top {
+    width: 155px;
+    height: 30px;
+    border-radius: 50%;
+    background: #e8a2ae;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 0 20px #e18b9a55;
+}
+
+.cake-body {
+    width: 155px;
+    height: 75px;
+    background: linear-gradient(90deg, #461020, #8b2947, #4b1026);
+    border-radius: 0 0 14px 14px;
+    position: relative;
+    margin-top: -12px;
+    box-shadow: 0 8px 25px #000;
+}
+
+.icing {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 15px;
+    background: #f3c1ca;
+    border-radius: 50%;
+}
+
+.icing::after {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 12px;
+    width: 10px;
+    height: 22px;
+    background: #f3c1ca;
+    border-radius: 0 0 10px 10px;
+    box-shadow:
+        34px 5px #f3c1ca,
+        70px 0 #f3c1ca,
+        105px 6px #f3c1ca,
+        128px 1px #f3c1ca;
+}
+
+.cake-plate {
+    width: 195px;
+    height: 12px;
+    background: linear-gradient(#e5c18b, #86613b);
+    border-radius: 50%;
+    margin-top: -2px;
+    box-shadow: 0 4px 15px #d9b87944;
+}
+
+/* Candle */
+
+.candle {
+    position: absolute;
+    bottom: 102px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 13px;
+    height: 62px;
+    border-radius: 4px 4px 2px 2px;
+    background: repeating-linear-gradient(
+        135deg,
+        #f7d7dc 0px,
+        #f7d7dc 6px,
+        #b83b60 6px,
+        #b83b60 11px
+    );
+    z-index: 4;
+}
+
+.wick {
+    position: absolute;
+    top: -7px;
+    left: 5px;
+    height: 9px;
+    width: 3px;
+    background: #282025;
+    border-radius: 2px;
+}
+
+.flame {
+    position: absolute;
+    width: 18px;
+    height: 29px;
+    left: -2px;
+    top: -35px;
+    border-radius: 50% 50% 45% 45%;
+    background: radial-gradient(
+        ellipse at 50% 65%,
+        #fff4bc 0%,
+        #ffc45c 38%,
+        #ed7335 70%,
+        transparent 100%
+    );
+    box-shadow:
+        0 0 12px #ffb347,
+        0 0 28px #ff8c42,
+        0 0 48px #ff6a35;
+    transform-origin: bottom center;
+    animation: flicker .7s infinite alternate;
+}
+
+@keyframes flicker {
+    0% { transform: rotate(-5deg) scale(.95); opacity: .85; }
+    100% { transform: rotate(5deg) scale(1.08); opacity: 1; }
+}
+
+/* Candle extinguished */
+
+.candle.out .flame {
+    animation: extinguish .45s forwards;
+}
+
+@keyframes extinguish {
+    to {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+.smoke {
+    position: absolute;
+    top: -40px;
+    left: 1px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    opacity: 0;
+    background: #c6b8bd;
+}
+
+.candle.out .smoke {
+    animation: smokeRise 2s ease-out forwards;
+}
+
+@keyframes smokeRise {
+    0% {
+        opacity: .6;
+        transform: translateY(0) scale(.5);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-12px,-65px) scale(3);
+    }
+}
+
+/* Button */
+
+.blow-btn {
+    margin-top: 22px;
+    padding: 15px 28px;
+    border: 1px solid #c58b9b;
+    border-radius: 40px;
+    background: linear-gradient(135deg, #65142f, #310b1b);
+    color: #fff0f2;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #a42a4b35;
+    transition: .3s;
+}
+
+.blow-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 30px #d65a8070;
+}
+
+/* Wish */
+
+.wish {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 1.3s ease, opacity 1.2s ease;
+}
+
+.wish.show {
+    max-height: 800px;
+    opacity: 1;
+}
+
+.wish-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    color: var(--gold);
+    margin: 30px 0 18px;
+    text-shadow: 0 0 20px #d9b87966;
+}
+
+.wish-text {
+    color: #e8cbd2;
+    font-size: 14px;
+    line-height: 2.2;
+    padding: 0 8px;
+}
+
+.love-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(55px, 12vw, 85px);
+    color: #f2c4d1;
+    margin-top: 25px;
+    text-shadow:
+        0 0 12px #d84b78,
+        0 0 35px #a52c55;
+    animation: glow 3s infinite;
+}
+
+.signature {
+    margin-top: 15px;
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+}
+
+@keyframes glow {
+    0%, 100% { opacity: .65; text-shadow: 0 0 8px #c24a6b; }
+    50% { opacity: 1; text-shadow: 0 0 25px #e58da8; }
+}
+
+.bottom-note {
+    margin-top: 35px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #9f7582;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    z-index: 5;
+    pointer-events: none;
+    animation: floatUp 5s linear forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width:480px) {
+    .card {
+        padding: 40px 17px;
+    }
+    .wish-text {
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<main class="page">
+<section class="card">
+
+    <div class="eyebrow">A little surprise for someone special</div>
+
+    <h1>A Night Made<br>Just For You</h1>
+
+    <p class="subtitle">EK KHAAS DIN • EK KHAAS INSAAN</p>
+
+    <div class="divider"></div>
+
+    <div class="cake-area">
+
+        <div class="candle" id="candle">
+            <div class="wick"></div>
+            <div class="flame"></div>
+            <div class="smoke"></div>
+        </div>
+
+        <div class="cake-top"></div>
+
+        <div class="cake-body">
+            <div class="icing"></div>
+        </div>
+
+        <div class="cake-plate"></div>
+
+    </div>
+
+    <p class="subtitle" id="instruction">
+        CLOSE YOUR EYES, MAKE A WISH ✨
+    </p>
+
+    <button class="blow-btn" id="blowBtn" onclick="blowCandle()">
+        MAKE A WISH & BLOW THE CANDLE 🕯
+    </button>
+
+    <div class="wish" id="wish">
+
+        <div class="divider"></div>
+
+        <h2 class="wish-heading">Happy Birthday, Meri Jaan ❤️</h2>
+
+        <p class="wish-text">
+            Aaj ka din mere liye sirf ek birthday nahi,
+            balkay us khoobsurat insaan ka din hai
+            jiski muskurahat mere dil ko sukoon deti hai.
+
+            <br><br>
+
+            Pata nahi main apne alfaaz mein kabhi
+            woh sab keh paunga ya nahi jo mere dil mein hai,
+            lekin itna zaroor jaanta hoon ke tumhari
+            khushi mere liye bohat maayne rakhti hai.
+
+            <br><br>
+
+            Meri dua hai ke tumhari zindagi ka har din
+            khushiyon, mohabbat aur kamyabiyon se bhara ho.
+            Tumhari aankhon mein hamesha chamak rahe,
+            tumhare chehre par hamesha muskurahat rahe.
+
+            <br><br>
+
+            Aur jab bhi zindagi mushkil lage,
+            yaad rakhna ke tum bohat special ho.
+            Tumhari apni ek alag hi roshni hai. ❤️
+
+            <br><br>
+
+            Aaj bas itna kehna hai...
+            <br>
+            <b>Tum hamesha khush raho, meri dua yahi hai.</b>
+        </p>
+
+        <div class="love-name">MY LOVE</div>
+
+        <div class="signature">
+            With all my love, Forever ❤️
+        </div>
+
+    </div>
+
+    <div class="bottom-note">
+        MADE WITH LOVE • JUST FOR YOU
+    </div>
+
+</section>
+</main>
+
+<script>
+
+// Background stars
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 65; i++) {
+    const star = document.createElement("span");
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 3 + "s";
+    stars.appendChild(star);
+}
+
+// Blow candle
+let candleBlown = false;
+
+function blowCandle() {
+
+    if (candleBlown) return;
+
+    candleBlown = true;
+
+    document.getElementById("candle").classList.add("out");
+
+    document.getElementById("instruction").innerText =
+        "YOUR WISH IS IN THE STARS ✨";
+
+    document.getElementById("blowBtn").style.display = "none";
+
+    setTimeout(() => {
+        document.getElementById("wish").classList.add("show");
+        createHearts();
+    }, 1000);
+}
+
+// Floating hearts
+function createHearts() {
+
+    for (let i = 0; i < 35; i++) {
+
+        setTimeout(() => {
+
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = ["❤️", "💗", "💕", "✨"][Math.floor(Math.random() * 4)];
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (15 + Math.random() * 22) + "px";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 5000);
+
+        }, i * 100);
+    }
+}
+
+</script>
+
+</body>
+</html>
