@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -312,7 +311,7 @@ h1 {
     box-shadow: 0 0 30px #d65a8070;
 }
 
-/* Wish */
+/* Birthday wish */
 
 .wish {
     max-height: 0;
@@ -322,7 +321,7 @@ h1 {
 }
 
 .wish.show {
-    max-height: 800px;
+    max-height: 3000px;
     opacity: 1;
 }
 
@@ -386,10 +385,78 @@ h1 {
     }
 }
 
+/* Photos - smooth fade animation */
+
+.photo-gallery {
+    width: min(100%, 470px);
+    margin: 32px auto 8px;
+}
+
+.photo-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border: 1px solid rgba(217,184,121,.55);
+    border-radius: 18px;
+    background: #160a10;
+    box-shadow: 0 12px 35px rgba(0,0,0,.45),
+                0 0 22px rgba(190,75,111,.18);
+}
+
+.photo-frame img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.035);
+    transition: opacity 1s ease, transform 1.8s ease;
+}
+
+.photo-frame img.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.photo-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 17px;
+}
+
+.photo-btn {
+    border: 1px solid rgba(217,184,121,.55);
+    border-radius: 30px;
+    padding: 10px 18px;
+    background: linear-gradient(135deg, #65142f, #310b1b);
+    color: #fff0f2;
+    font: 500 10px 'Montserrat', sans-serif;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.photo-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 18px rgba(214,90,128,.35);
+}
+
+.photo-count {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+    min-width: 48px;
+}
+
 @media(max-width:480px) {
     .card {
         padding: 40px 17px;
     }
+
     .wish-text {
         font-size: 13px;
     }
@@ -442,7 +509,7 @@ h1 {
 
         <div class="divider"></div>
 
-        <h2 class="wish-heading">Happy Birthday, Meri Jaan ❤️</h2>
+        <h2 class="wish-heading">Happy Birthday, AMTUL ❤️</h2>
 
         <p class="wish-text">
             Aaj ka din mere liye sirf ek birthday nahi,
@@ -482,6 +549,32 @@ h1 {
             With all my love, Forever ❤️
         </div>
 
+        <!-- Photos only: no captions or memories section -->
+
+        <div class="photo-gallery" aria-label="Birthday photos">
+
+            <div class="photo-frame">
+                <img src="Pic1.jpeg" class="active" alt="Birthday photo 1">
+                <img src="Pic2.jpeg" alt="Birthday photo 2">
+                <img src="Pic3.jpeg" alt="Birthday photo 3">
+                <img src="Pic4.jpeg" alt="Birthday photo 4">
+                <img src="Pic5.jpeg" alt="Birthday photo 5">
+            </div>
+
+            <div class="photo-controls">
+                <button class="photo-btn" type="button" onclick="changePhoto(-1)">
+                    ← PREVIOUS
+                </button>
+
+                <span class="photo-count" id="photoCount">01 / 05</span>
+
+                <button class="photo-btn" type="button" onclick="changePhoto(1)">
+                    NEXT →
+                </button>
+            </div>
+
+        </div>
+
     </div>
 
     <div class="bottom-note">
@@ -494,18 +587,22 @@ h1 {
 <script>
 
 // Background stars
+
 const stars = document.getElementById("stars");
 
 for (let i = 0; i < 65; i++) {
     const star = document.createElement("span");
+
     star.className = "star";
     star.style.left = Math.random() * 100 + "%";
     star.style.top = Math.random() * 100 + "%";
     star.style.animationDelay = Math.random() * 3 + "s";
+
     stars.appendChild(star);
 }
 
 // Blow candle
+
 let candleBlown = false;
 
 function blowCandle() {
@@ -527,7 +624,32 @@ function blowCandle() {
     }, 1000);
 }
 
+// Smooth photo slideshow
+
+const birthdayPhotos = document.querySelectorAll('.photo-frame img');
+
+let currentPhoto = 0;
+
+function showPhoto(index) {
+
+    birthdayPhotos[currentPhoto].classList.remove('active');
+
+    currentPhoto = (index + birthdayPhotos.length) % birthdayPhotos.length;
+
+    birthdayPhotos[currentPhoto].classList.add('active');
+
+    document.getElementById('photoCount').innerText =
+        String(currentPhoto + 1).padStart(2, '0') +
+        ' / ' +
+        String(birthdayPhotos.length).padStart(2, '0');
+}
+
+function changePhoto(direction) {
+    showPhoto(currentPhoto + direction);
+}
+
 // Floating hearts
+
 function createHearts() {
 
     for (let i = 0; i < 35; i++) {
@@ -535,8 +657,12 @@ function createHearts() {
         setTimeout(() => {
 
             const heart = document.createElement("div");
+
             heart.className = "heart";
-            heart.innerHTML = ["❤️", "💗", "💕", "✨"][Math.floor(Math.random() * 4)];
+
+            heart.innerHTML = ["❤️", "💗", "💕", "✨"][
+                Math.floor(Math.random() * 4)
+            ];
 
             heart.style.left = Math.random() * 100 + "vw";
             heart.style.fontSize = (15 + Math.random() * 22) + "px";
