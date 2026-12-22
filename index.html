@@ -9,7 +9,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Noto+Nastaliq+Urdu:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -251,8 +251,6 @@ h1 {
     100% { transform: rotate(5deg) scale(1.08); opacity: 1; }
 }
 
-/* Candle extinguished */
-
 .candle.out .flame {
     animation: extinguish .45s forwards;
 }
@@ -395,7 +393,10 @@ h1 {
     overflow-y: auto;
     overflow-x: hidden;
     scroll-snap-type: y mandatory;
-    overscroll-behavior-y: contain;
+
+    /* Allows scrolling to continue into the collage below */
+    overscroll-behavior-y: auto;
+
     background: #090608;
     position: relative;
     z-index: 2;
@@ -463,127 +464,122 @@ h1 {
     text-shadow: 0 2px 10px #000;
 }
 
-/* New photo collage: two framed photos in every row */
+/* Urdu birthday message */
 
 .collage-section {
     position: relative;
     z-index: 2;
-    width: min(100% - 28px, 900px);
+    width: min(100% - 28px, 850px);
     margin: 0 auto;
-    padding: 58px 0 70px;
+    padding: 65px 0 75px;
     text-align: center;
 }
 
 .collage-heading {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Noto Nastaliq Urdu', serif;
     color: var(--gold);
-    font-size: clamp(30px, 6vw, 44px);
+    font-size: clamp(23px, 5vw, 34px);
     font-weight: 500;
-    letter-spacing: 1px;
+    line-height: 2.2;
+    direction: rtl;
     text-shadow: 0 0 20px rgba(217,184,121,.25);
 }
 
 .collage-subtitle {
-    margin: 12px 0 30px;
-    color: #c99baa;
-    font-size: 10px;
-    letter-spacing: 2.5px;
-    line-height: 1.8;
+    margin: 12px auto 35px;
+    color: #e8cbd2;
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: clamp(15px, 3vw, 19px);
+    line-height: 2.5;
+    direction: rtl;
+    max-width: 700px;
+    padding: 0 12px;
 }
+
+/* Seven circular photos */
 
 .collage-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    align-items: stretch;
+    gap: 35px 28px;
+    align-items: center;
+    justify-items: center;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 15px 10px;
 }
 
 .collage-card {
     position: relative;
+    width: min(100%, 260px);
+    aspect-ratio: 1 / 1;
     padding: 8px;
-    border: 1px solid rgba(217,184,121,.65);
-    border-radius: 18px;
-    background: linear-gradient(145deg, rgba(100,27,55,.8), rgba(17,8,13,.95));
-    box-shadow: 0 12px 30px rgba(0,0,0,.42),
-                0 0 20px rgba(190,75,111,.16),
-                inset 0 0 15px rgba(255,255,255,.035);
+    border: 2px solid rgba(217,184,121,.8);
+    border-radius: 50%;
+    background: linear-gradient(145deg, #791c3d, #160912);
+    box-shadow:
+        0 12px 30px rgba(0,0,0,.45),
+        0 0 22px rgba(190,75,111,.2),
+        inset 0 0 15px rgba(255,255,255,.05);
     overflow: hidden;
-    transform: translateY(22px);
+
+    transform: translateY(25px) scale(.92);
     opacity: 0;
-    transition: opacity .9s ease, transform .9s ease, box-shadow .4s ease;
+
+    transition:
+        opacity .9s ease,
+        transform .9s ease,
+        box-shadow .4s ease;
 }
 
 .collage-card.visible {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
 }
 
 .collage-card:hover {
-    box-shadow: 0 16px 38px rgba(0,0,0,.5),
-                0 0 28px rgba(217,184,121,.22);
+    transform: translateY(-5px) scale(1.035);
+    box-shadow:
+        0 16px 38px rgba(0,0,0,.5),
+        0 0 35px rgba(217,184,121,.35);
 }
 
 .collage-card img {
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 5;
+    height: 100%;
     object-fit: cover;
-    border-radius: 11px;
-    border: 1px solid rgba(248,233,233,.16);
+    border-radius: 50%;
+    border: 2px solid rgba(248,233,233,.2);
 }
 
 .collage-card::after {
     content: "";
     position: absolute;
     inset: 8px;
-    border: 1px solid rgba(217,184,121,.2);
-    border-radius: 11px;
+    border: 1px solid rgba(217,184,121,.35);
+    border-radius: 50%;
     pointer-events: none;
 }
 
+/* Seventh circle centered */
+
 .collage-card:last-child:nth-child(odd) {
     grid-column: 1 / -1;
-    width: calc(50% - 10px);
-    justify-self: center;
+    width: min(46%, 260px);
 }
 
 .collage-footer {
-    margin-top: 30px;
-    color: #9f7582;
-    font-size: 9px;
+    margin-top: 45px;
+    color: #d9b879;
+    font-size: 10px;
     letter-spacing: 3px;
 }
 
-@media(max-width:480px) {
-    .collage-section {
-        width: min(100% - 22px, 600px);
-        padding-top: 42px;
-    }
-
-    .collage-grid {
-        gap: 12px;
-    }
-
-    .collage-card {
-        padding: 5px;
-        border-radius: 13px;
-    }
-
-    .collage-card img {
-        border-radius: 8px;
-    }
-
-    .collage-card::after {
-        inset: 5px;
-        border-radius: 8px;
-    }
-
-    .collage-card:last-child:nth-child(odd) {
-        width: calc(50% - 6px);
-    }
-}
+/* Mobile design */
 
 @media(max-width:480px) {
+
     .card {
         padding: 40px 17px;
     }
@@ -594,6 +590,34 @@ h1 {
 
     .photo-slide img {
         object-fit: contain;
+    }
+
+    .collage-section {
+        width: min(100% - 18px, 600px);
+        padding-top: 45px;
+    }
+
+    .collage-grid {
+        gap: 22px 14px;
+        padding: 10px 5px;
+    }
+
+    .collage-card {
+        width: 100%;
+        padding: 5px;
+        border-width: 1.5px;
+    }
+
+    .collage-card::after {
+        inset: 5px;
+    }
+
+    .collage-card:last-child:nth-child(odd) {
+        width: 46%;
+    }
+
+    .collage-subtitle {
+        margin-bottom: 25px;
     }
 }
 </style>
@@ -646,7 +670,7 @@ h1 {
 
         <div class="divider"></div>
 
-        <h2 class="wish-heading">Happy Birthday, AMTUL ❤️</h2>
+        <h2 class="wish-heading">Happy Birthday My Princess, AMTUL ❤️</h2>
 
         <p class="wish-text">
             Aaj ka din mere liye sirf ek birthday nahi,
@@ -695,8 +719,10 @@ h1 {
 </section>
 </main>
 
-<!-- Full-screen vertical photo gallery -->
+<!-- First five full-screen photos -->
+
 <section class="photo-gallery" id="photoGallery" aria-label="Birthday photo gallery">
+
     <div class="photo-slide">
         <img src="Pic1.jpeg" alt="Birthday photo 1">
     </div>
@@ -718,14 +744,28 @@ h1 {
     </div>
 
     <div class="photo-hint">KEEP SCROLLING FOR MORE ✦</div>
+
 </section>
 
-<!-- Seven new photos arranged as a two-by-two style collage -->
+<!-- Seven circular photos with Urdu birthday message -->
+
 <section class="collage-section" id="newPhotoCollage" aria-label="More birthday photos">
-    <h2 class="collage-heading">More Beautiful Moments ❤️</h2>
-    <p class="collage-subtitle">HAR TASVEER MEIN EK PYARI SI YAAD ✨</p>
+
+    <h2 class="collage-heading">
+        تمہاری زندگی خوشیوں سے ہمیشہ مہکتی رہے ❤️
+    </h2>
+
+    <p class="collage-subtitle">
+        دعا ہے کہ تمہاری زندگی کا ہر آنے والا دن نئی خوشیاں،
+        نئی امیدیں اور خوبصورت مسکراہٹیں لے کر آئے۔
+        تمہاری آنکھوں کی چمک کبھی کم نہ ہو، تمہارے دل کو
+        ہمیشہ سکون ملے، اور تمہارے ہر خواب کو حقیقت بننے
+        کا راستہ ملے۔ سالگرہ مبارک ہو میری پیاری سی خوشی!
+        اللہ تمہیں ہمیشہ ہنستا مسکراتا رکھے۔ ❤️
+    </p>
 
     <div class="collage-grid">
+
         <div class="collage-card">
             <img src="Pic7.jpeg" alt="Birthday photo 7" loading="lazy">
         </div>
@@ -753,9 +793,13 @@ h1 {
         <div class="collage-card">
             <img src="Pic13.jpeg" alt="Birthday photo 13" loading="lazy">
         </div>
+
     </div>
 
-    <div class="collage-footer">MADE WITH LOVE • JUST FOR YOU ❤️</div>
+    <div class="collage-footer">
+        MADE WITH LOVE • JUST FOR YOU ❤️
+    </div>
+
 </section>
 
 <script>
@@ -765,6 +809,7 @@ h1 {
 const stars = document.getElementById("stars");
 
 for (let i = 0; i < 65; i++) {
+
     const star = document.createElement("span");
 
     star.className = "star";
@@ -775,12 +820,13 @@ for (let i = 0; i < 65; i++) {
     stars.appendChild(star);
 }
 
-// Background music: fade in when playback is allowed
+// Background music
 
 const bgMusic = document.getElementById("bgMusic");
 let musicStarted = false;
 
 function fadeInMusic() {
+
     if (!bgMusic || musicStarted) return;
 
     musicStarted = true;
@@ -789,16 +835,20 @@ function fadeInMusic() {
     const playPromise = bgMusic.play();
 
     if (playPromise && typeof playPromise.then === "function") {
+
         playPromise.then(() => {
+
             let volume = 0;
 
             const fade = setInterval(() => {
+
                 volume = Math.min(0.35, volume + 0.01);
                 bgMusic.volume = volume;
 
                 if (volume >= 0.35) {
                     clearInterval(fade);
                 }
+
             }, 120);
 
         }).catch(() => {
@@ -810,25 +860,31 @@ function fadeInMusic() {
 window.addEventListener("load", fadeInMusic);
 
 ["pointerdown", "touchstart", "click", "keydown"].forEach(eventName => {
+
     window.addEventListener(eventName, fadeInMusic, {
         once: true,
         passive: true
     });
+
 });
 
-// Reveal photos from blur to clear when fully visible
+// Reveal photos from blur to clear
 
 const photoGallery = document.getElementById("photoGallery");
 const photoSlides = document.querySelectorAll(".photo-slide");
 
 const photoObserver = new IntersectionObserver((entries) => {
+
     entries.forEach(entry => {
+
         if (entry.isIntersecting && entry.intersectionRatio >= 0.85) {
             entry.target.classList.add("visible");
         } else if (!entry.isIntersecting) {
             entry.target.classList.remove("visible");
         }
+
     });
+
 }, {
     root: photoGallery,
     threshold: [0, 0.85, 1]
@@ -836,16 +892,20 @@ const photoObserver = new IntersectionObserver((entries) => {
 
 photoSlides.forEach(slide => photoObserver.observe(slide));
 
-// Reveal collage cards smoothly as they enter the screen
+// Reveal circular collage photos
 
 const collageCards = document.querySelectorAll(".collage-card");
 
 const collageObserver = new IntersectionObserver((entries) => {
+
     entries.forEach(entry => {
+
         if (entry.isIntersecting) {
             entry.target.classList.add("visible");
         }
+
     });
+
 }, {
     threshold: 0.18
 });
@@ -857,6 +917,7 @@ collageCards.forEach(card => collageObserver.observe(card));
 let candleBlown = false;
 
 function blowCandle() {
+
     if (candleBlown) return;
 
     candleBlown = true;
@@ -872,13 +933,18 @@ function blowCandle() {
     document.getElementById("blowBtn").style.display = "none";
 
     setTimeout(() => {
+
         document.getElementById("wish").classList.add("show");
+
         createHearts();
 
-        // Show vertical photo gallery after birthday wish
+        // Show photo gallery after birthday wish
+
         setTimeout(() => {
+
             photoGallery.classList.add("show");
             photoSlides[0].classList.add("visible");
+
         }, 1500);
 
     }, 1000);
@@ -887,6 +953,7 @@ function blowCandle() {
 // Floating hearts
 
 function createHearts() {
+
     for (let i = 0; i < 35; i++) {
 
         setTimeout(() => {
