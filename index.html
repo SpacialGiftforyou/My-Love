@@ -463,6 +463,126 @@ h1 {
     text-shadow: 0 2px 10px #000;
 }
 
+/* New photo collage: two framed photos in every row */
+
+.collage-section {
+    position: relative;
+    z-index: 2;
+    width: min(100% - 28px, 900px);
+    margin: 0 auto;
+    padding: 58px 0 70px;
+    text-align: center;
+}
+
+.collage-heading {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gold);
+    font-size: clamp(30px, 6vw, 44px);
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-shadow: 0 0 20px rgba(217,184,121,.25);
+}
+
+.collage-subtitle {
+    margin: 12px 0 30px;
+    color: #c99baa;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    line-height: 1.8;
+}
+
+.collage-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+.collage-card {
+    position: relative;
+    padding: 8px;
+    border: 1px solid rgba(217,184,121,.65);
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(100,27,55,.8), rgba(17,8,13,.95));
+    box-shadow: 0 12px 30px rgba(0,0,0,.42),
+                0 0 20px rgba(190,75,111,.16),
+                inset 0 0 15px rgba(255,255,255,.035);
+    overflow: hidden;
+    transform: translateY(22px);
+    opacity: 0;
+    transition: opacity .9s ease, transform .9s ease, box-shadow .4s ease;
+}
+
+.collage-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.collage-card:hover {
+    box-shadow: 0 16px 38px rgba(0,0,0,.5),
+                0 0 28px rgba(217,184,121,.22);
+}
+
+.collage-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 11px;
+    border: 1px solid rgba(248,233,233,.16);
+}
+
+.collage-card::after {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(217,184,121,.2);
+    border-radius: 11px;
+    pointer-events: none;
+}
+
+.collage-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc(50% - 10px);
+    justify-self: center;
+}
+
+.collage-footer {
+    margin-top: 30px;
+    color: #9f7582;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+@media(max-width:480px) {
+    .collage-section {
+        width: min(100% - 22px, 600px);
+        padding-top: 42px;
+    }
+
+    .collage-grid {
+        gap: 12px;
+    }
+
+    .collage-card {
+        padding: 5px;
+        border-radius: 13px;
+    }
+
+    .collage-card img {
+        border-radius: 8px;
+    }
+
+    .collage-card::after {
+        inset: 5px;
+        border-radius: 8px;
+    }
+
+    .collage-card:last-child:nth-child(odd) {
+        width: calc(50% - 6px);
+    }
+}
+
 @media(max-width:480px) {
     .card {
         padding: 40px 17px;
@@ -597,7 +717,45 @@ h1 {
         <img src="Pic5.jpeg" alt="Birthday photo 5">
     </div>
 
-    <div class="photo-hint">SWIPE UP TO CONTINUE ✦</div>
+    <div class="photo-hint">KEEP SCROLLING FOR MORE ✦</div>
+</section>
+
+<!-- Seven new photos arranged as a two-by-two style collage -->
+<section class="collage-section" id="newPhotoCollage" aria-label="More birthday photos">
+    <h2 class="collage-heading">More Beautiful Moments ❤️</h2>
+    <p class="collage-subtitle">HAR TASVEER MEIN EK PYARI SI YAAD ✨</p>
+
+    <div class="collage-grid">
+        <div class="collage-card">
+            <img src="Pic7.jpeg" alt="Birthday photo 7" loading="lazy">
+        </div>
+
+        <div class="collage-card">
+            <img src="Pic8.jpeg" alt="Birthday photo 8" loading="lazy">
+        </div>
+
+        <div class="collage-card">
+            <img src="Pic9.jpeg" alt="Birthday photo 9" loading="lazy">
+        </div>
+
+        <div class="collage-card">
+            <img src="Pic10.jpeg" alt="Birthday photo 10" loading="lazy">
+        </div>
+
+        <div class="collage-card">
+            <img src="Pic11.jpeg" alt="Birthday photo 11" loading="lazy">
+        </div>
+
+        <div class="collage-card">
+            <img src="Pic12.jpeg" alt="Birthday photo 12" loading="lazy">
+        </div>
+
+        <div class="collage-card">
+            <img src="Pic13.jpeg" alt="Birthday photo 13" loading="lazy">
+        </div>
+    </div>
+
+    <div class="collage-footer">MADE WITH LOVE • JUST FOR YOU ❤️</div>
 </section>
 
 <script>
@@ -677,6 +835,22 @@ const photoObserver = new IntersectionObserver((entries) => {
 });
 
 photoSlides.forEach(slide => photoObserver.observe(slide));
+
+// Reveal collage cards smoothly as they enter the screen
+
+const collageCards = document.querySelectorAll(".collage-card");
+
+const collageObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+        }
+    });
+}, {
+    threshold: 0.18
+});
+
+collageCards.forEach(card => collageObserver.observe(card));
 
 // Blow candle
 
