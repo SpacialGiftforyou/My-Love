@@ -384,19 +384,15 @@ h1 {
     }
 }
 
-/* Full-screen vertical photo story */
+/* First five scrolling photos */
 
 .photo-gallery {
     display: none;
     width: 100%;
-    height: 100svh;
-    overflow-y: auto;
+    height: auto;
+    overflow: visible;
     overflow-x: hidden;
     scroll-snap-type: y mandatory;
-
-    /* Allows scrolling to continue into the collage below */
-    overscroll-behavior-y: auto;
-
     background: #090608;
     position: relative;
     z-index: 2;
@@ -452,9 +448,10 @@ h1 {
 }
 
 .photo-hint {
-    position: sticky;
+    position: absolute;
     bottom: 18px;
-    margin-top: -48px;
+    left: 0;
+    width: 100%;
     text-align: center;
     color: rgba(248,233,233,.75);
     font-size: 9px;
@@ -464,15 +461,32 @@ h1 {
     text-shadow: 0 2px 10px #000;
 }
 
-/* Urdu birthday message */
+/* Circular photo collage - hidden until candle is blown */
 
 .collage-section {
+    display: none;
     position: relative;
     z-index: 2;
     width: min(100% - 28px, 850px);
     margin: 0 auto;
     padding: 65px 0 75px;
     text-align: center;
+}
+
+.collage-section.show {
+    display: block;
+    animation: collageAppear 1.2s ease both;
+}
+
+@keyframes collageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .collage-heading {
@@ -496,7 +510,7 @@ h1 {
     padding: 0 12px;
 }
 
-/* Seven circular photos */
+/* Seven large circular photos */
 
 .collage-grid {
     display: grid;
@@ -511,10 +525,10 @@ h1 {
 
 .collage-card {
     position: relative;
-    width: min(100%, 260px);
+    width: min(100%, 280px);
     aspect-ratio: 1 / 1;
-    padding: 8px;
-    border: 2px solid rgba(217,184,121,.8);
+    padding: 5px;
+    border: 2px solid rgba(217,184,121,.85);
     border-radius: 50%;
     background: linear-gradient(145deg, #791c3d, #160912);
     box-shadow:
@@ -522,6 +536,7 @@ h1 {
         0 0 22px rgba(190,75,111,.2),
         inset 0 0 15px rgba(255,255,255,.05);
     overflow: hidden;
+    cursor: pointer;
 
     transform: translateY(25px) scale(.92);
     opacity: 0;
@@ -549,24 +564,30 @@ h1 {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
     border-radius: 50%;
     border: 2px solid rgba(248,233,233,.2);
+    transition: transform .5s ease;
+}
+
+.collage-card:hover img {
+    transform: scale(1.06);
 }
 
 .collage-card::after {
     content: "";
     position: absolute;
-    inset: 8px;
-    border: 1px solid rgba(217,184,121,.35);
+    inset: 6px;
+    border: 1px solid rgba(217,184,121,.4);
     border-radius: 50%;
     pointer-events: none;
 }
 
-/* Seventh circle centered */
+/* Seventh photo centered */
 
 .collage-card:last-child:nth-child(odd) {
     grid-column: 1 / -1;
-    width: min(46%, 260px);
+    width: min(46%, 280px);
 }
 
 .collage-footer {
@@ -576,7 +597,65 @@ h1 {
     letter-spacing: 3px;
 }
 
-/* Mobile design */
+/* Full-screen image viewer */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(5,3,5,.96);
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    backdrop-filter: blur(12px);
+}
+
+.lightbox.show {
+    display: flex;
+    animation: lightboxFade .3s ease;
+}
+
+@keyframes lightboxFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.lightbox img {
+    max-width: 95%;
+    max-height: 88vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border: 2px solid var(--gold);
+    border-radius: 15px;
+    box-shadow: 0 0 35px rgba(217,184,121,.25);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    width: 45px;
+    height: 45px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    background: #4a1027;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.lightbox-hint {
+    position: absolute;
+    bottom: 18px;
+    color: #d9b879;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* Mobile */
 
 @media(max-width:480px) {
 
@@ -604,7 +683,7 @@ h1 {
 
     .collage-card {
         width: 100%;
-        padding: 5px;
+        padding: 4px;
         border-width: 1.5px;
     }
 
@@ -619,6 +698,15 @@ h1 {
     .collage-subtitle {
         margin-bottom: 25px;
     }
+
+    .lightbox {
+        padding: 12px;
+    }
+
+    .lightbox img {
+        max-width: 100%;
+        max-height: 82vh;
+    }
 }
 </style>
 </head>
@@ -628,6 +716,8 @@ h1 {
 <div id="stars"></div>
 
 <audio id="bgMusic" src="The_Quiet_Between_Us.mp3" preload="auto" loop></audio>
+
+<!-- Birthday main screen -->
 
 <main class="page">
 <section class="card">
@@ -670,7 +760,7 @@ h1 {
 
         <div class="divider"></div>
 
-        <h2 class="wish-heading">Happy Birthday My Princess, AMTUL ❤️</h2>
+        <h2 class="wish-heading">Happy Birthday My Princess, AMTUUU ❤️</h2>
 
         <p class="wish-text">
             Aaj ka din mere liye sirf ek birthday nahi,
@@ -719,9 +809,9 @@ h1 {
 </section>
 </main>
 
-<!-- First five full-screen photos -->
+<!-- First five photos: appear after candle click -->
 
-<section class="photo-gallery" id="photoGallery" aria-label="Birthday photo gallery">
+<section class="photo-gallery" id="photoGallery">
 
     <div class="photo-slide">
         <img src="Pic1.jpeg" alt="Birthday photo 1">
@@ -747,9 +837,9 @@ h1 {
 
 </section>
 
-<!-- Seven circular photos with Urdu birthday message -->
+<!-- Seven circular photos: appear AFTER the first five photos -->
 
-<section class="collage-section" id="newPhotoCollage" aria-label="More birthday photos">
+<section class="collage-section" id="newPhotoCollage">
 
     <h2 class="collage-heading">
         تمہاری زندگی خوشیوں سے ہمیشہ مہکتی رہے ❤️
@@ -801,6 +891,18 @@ h1 {
     </div>
 
 </section>
+
+<!-- Clicked photo opens here in full size -->
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+
+    <button class="lightbox-close" onclick="closeLightbox()">×</button>
+
+    <img id="lightboxImage" src="" alt="Full size photo">
+
+    <div class="lightbox-hint">CLICK ANYWHERE TO CLOSE ✦</div>
+
+</div>
 
 <script>
 
@@ -868,7 +970,7 @@ window.addEventListener("load", fadeInMusic);
 
 });
 
-// Reveal photos from blur to clear
+// Reveal first five photos when they enter the screen
 
 const photoGallery = document.getElementById("photoGallery");
 const photoSlides = document.querySelectorAll(".photo-slide");
@@ -886,14 +988,14 @@ const photoObserver = new IntersectionObserver((entries) => {
     });
 
 }, {
-    root: photoGallery,
     threshold: [0, 0.85, 1]
 });
 
 photoSlides.forEach(slide => photoObserver.observe(slide));
 
-// Reveal circular collage photos
+// Reveal collage photos on scrolling
 
+const collageSection = document.getElementById("newPhotoCollage");
 const collageCards = document.querySelectorAll(".collage-card");
 
 const collageObserver = new IntersectionObserver((entries) => {
@@ -907,7 +1009,7 @@ const collageObserver = new IntersectionObserver((entries) => {
     });
 
 }, {
-    threshold: 0.18
+    threshold: 0.15
 });
 
 collageCards.forEach(card => collageObserver.observe(card));
@@ -922,7 +1024,6 @@ function blowCandle() {
 
     candleBlown = true;
 
-    // Start music if browser blocked autoplay
     fadeInMusic();
 
     document.getElementById("candle").classList.add("out");
@@ -938,17 +1039,65 @@ function blowCandle() {
 
         createHearts();
 
-        // Show photo gallery after birthday wish
+        // Show first five photos after birthday wish
 
         setTimeout(() => {
 
             photoGallery.classList.add("show");
+
             photoSlides[0].classList.add("visible");
+
+            // Show collage only after first five photos section
+
+            collageSection.classList.add("show");
 
         }, 1500);
 
     }, 1000);
 }
+
+// Open circular photo in full size
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+
+document.querySelectorAll(".collage-card img").forEach(img => {
+
+    img.addEventListener("click", function() {
+
+        lightboxImage.src = this.src;
+        lightbox.classList.add("show");
+        document.body.style.overflow = "hidden";
+
+    });
+
+});
+
+// Close image viewer
+
+function closeLightbox() {
+
+    lightbox.classList.remove("show");
+    lightboxImage.src = "";
+    document.body.style.overflow = "";
+
+}
+
+// Prevent image click from closing lightbox
+
+lightboxImage.addEventListener("click", function(event) {
+    event.stopPropagation();
+});
+
+// Close with Escape key
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeLightbox();
+    }
+
+});
 
 // Floating hearts
 
